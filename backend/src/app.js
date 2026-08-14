@@ -20,7 +20,8 @@ app.use("/uploads", express.static("uploads"));
 app.use(cors({
   origin: function (origin, callback){
     const allowed = ['http://localhost:5174',
-      'http://192.168.43.132:5174'
+      'http://192.168.43.132:5174',
+      `https://grudge-sliver-library.ngrok-free.dev` 
     ];
     
     if(!origin || allowed.includes(origin)){
