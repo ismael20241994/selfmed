@@ -10,28 +10,28 @@ function RegistConsultas (){
     const [consulta, setConsulta] = useState({id:"", estado:""});
     useEffect(()=>{
         async function carregarDados() {
-            const response = await fetch("http://192.168.43.132:3000/api/allConsult");
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/allConsult`);
             const data = await response.json();
+            
            if(response.status !== 200){
             alert(data.message);
             return;
            } 
            setAllConsult(data);
+           
         }
         carregarDados();
     },[actualizar])
 
     async function removerConsul(params) {
          try{
-            const response = await fetch(`http://192.168.43.132:3000/api/deletar/${params}`);
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/deletar/${params}`);
             const data = await response.json();
             if(response.status !== 200){
                setPopupMessage(data.message)
                return; 
             };
 
-            /*setPopup(true)
-            setPopupMessage(data)*/
             setActualizar((act)=>!act)
 
         }catch(err){
@@ -45,9 +45,9 @@ function RegistConsultas (){
 
     async function handleSubmit(e){
         e.preventDefault();
-         try{
+        try{
             if(!consulta) return alert("Selecione o estado!");
-            const response = await fetch(`http://192.168.43.132:3000/api/updateEstado`,
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/updateEstado`,
                 {
                 method: 'POST',
                 headers:
@@ -64,11 +64,8 @@ function RegistConsultas (){
                return; 
             };
             console.log(consulta)
-            /*setPopup(true)
-            setPopupMessage(data)*/
-            
+           
             setActualizar((act)=>!act);
-            
             
         }catch(err){
             alert(err.message)

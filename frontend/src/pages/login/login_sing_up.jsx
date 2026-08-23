@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Modal from '../components/modal2/modal';
+import Modal from '../components/modal3/modal';
 import styles from './Login.module.css'
 import Popup from '../components/popup/popup';
 import { Loader, LoaderCircule } from '../components/loader/loader';
+import {FaCheckCircle} from 'react-icons/fa'
 
 function Login(){
     const navigate = useNavigate();
@@ -80,7 +81,7 @@ function Login(){
             
             //setAlerta(data.message);
             sessionStorage.setItem('pac',form.usuario);
-
+            localStorage.setItem('usuario', data.data[0].nome)
             localStorage.setItem('token', data.token);
 
             const token = localStorage.getItem('token');
@@ -91,21 +92,20 @@ function Login(){
                     Authorization: `Bearer ${token}`
                 }
             });
-
-            const result = await response.json();
+           
             if(response.status !== 200){
                 localStorage.removeItem('token');
                 return navigate('/')
             }
-           
             setTimeout(()=>{
                 navigate('/pac')
-            },5000) 
-           
+            },5000)
+            
         }catch(error){
-            console.log(import.meta.env.VITE_API_URL)
+            
             setLoader(false);
             setAlerta('Erro ão conectar com servidor');
+            console.log('error de login:',error.message)
             setTimeout(()=>setAlerta(""),3000)
         }
     };
@@ -163,8 +163,8 @@ function Login(){
         }
         setLoader(true);
         try{
-
-            const res = await fetch(`${import.meta.env.Vite_API_URL}/singUp`,
+            //console.log("API URL:", import.meta.env.VITE_API_URL);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/singUp`,
             {
                 method: 'POST',
                 headers:
@@ -184,14 +184,15 @@ function Login(){
                 confirSenha: "",
 
             })
-            
-            if (!res.ok) {
+            const data = await res.json();
+
+            if (res.status !== 200) {
                 setLoader(false)
                 setAlerta('Usuário ou senha inválidos');
                 setTimeout(()=>setAlerta(""),3000)
                 return;
             }
-            const data = await res.json();
+            console.log(data)
             setLoader(false) 
             setOpen(true);
            setActiveTab('Login');
@@ -251,12 +252,11 @@ function Login(){
                 <button className={styles.btnresend} onClick={reenviarMailer}>Reenviar email</button>
                 <Popup open={open} onClose={()=>setOpen(false)}>
                     <h2 className={styles.ifh2}>{infState}</h2>
+                    <FaCheckCircle className={styles.icon}/>
                     <p>{ifoPopup}</p>
                 </Popup>
             </Modal>
-            
         </>
-        
     )
 }
 

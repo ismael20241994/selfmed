@@ -57,7 +57,9 @@ export async function getData(dado) {
 };
 
 export async function registrar(params) {
+ 
   const pac = Math.floor(100000 + Math.random() * 900000);
+  
   const dados = {
     nome: params.usuario.trim(),
     contacto: params.contacto.trim(),
@@ -65,25 +67,26 @@ export async function registrar(params) {
     senha: params.senha.trim(),
     confirSenha: params.confirSenha.trim(),
     pac: pac
-  }
+  };
+
   try{
     const resposta = await saveRegis(dados);
-    if(!resposta.status){
+    if(!resposta.success){
       return{
-        status:resposta.status,
+        success:resposta.success,
         message: resposta.message
       }
     }
 
-    const mailres = await sendemail(params.email,resposta.message);
+   //const mailres = await sendemail(params.email, resposta.message);
     
     return{
-      status: resposta.status,
-      message:`Enviamos o codico de acesso "pac" para  ${params.email}`
+      success: resposta.success,
+      message:`Seu usuario é  ${dados.pac}`
     }
   }catch(err){
     return{
-      status: 500,
+      success: false,
       message: err.message
     }
   }
@@ -91,7 +94,6 @@ export async function registrar(params) {
 
 export async function userLogin(params) {
   const JWT_SECRET = process.env.JWT_SECRET;
-  
   const dados = {
     pac: params.usuario.trim(),
     senha: params.senha.trim()

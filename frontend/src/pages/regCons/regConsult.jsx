@@ -20,13 +20,14 @@ function Regc(){
 
     useEffect((parametro)=>{
         async function carregarDados() {
-            const response = await fetch("http://192.168.43.132:3000/api/allPac");
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/allPac`);
             const data = await response.json();
            if(response.status !== 200){
             alert(data.message);
             return;
            } 
            setAllPacs(data);
+           
         }
         carregarDados();
     },[actualizar]);
@@ -41,7 +42,7 @@ function Regc(){
     const handleSubmit = async (e)=>{
          e.preventDefault();
         try{
-          const responta = await fetch("http://192.168.43.132:3000/api/updatePac",{
+          const responta = await fetch(`${import.meta.env.VITE_API_URL}/updatePac`,{
             method: 'POST',
             headers:{
                 'Content-Type':'application/json'
@@ -64,7 +65,7 @@ function Regc(){
 
     async function removerPac(params) {
         try{
-            const response = await fetch(`http://192.168.43.132:3000/api/removerPac/${params}`);
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/removerPac/${params}`);
             const data = await response.json();
             if(response.status !== 200){
                setPopupMessage(data.message)
@@ -105,6 +106,7 @@ function Regc(){
                             <th>Id</th>
                             <th>Pac</th>
                             <th>Nome</th>
+                            <th>Senha</th>
                             <th>Genero</th>
                             <th>Idade</th>
                             <th>Contacto</th>
@@ -119,6 +121,7 @@ function Regc(){
                                     setIsOpen(true);
                                      setPac({
                                         nome: item.nome,
+                                        senha: item.senha,
                                         genero: item.genero,
                                         idade: item.idade,
                                         contacto: item.contacto,
@@ -126,6 +129,7 @@ function Regc(){
                                         id: item.id
                                      })}}>Editar</button> <FaTrash onClick={()=>removerPac(item.id)} className={styles.lixeira}/> {item.pac}</td>
                                 <td>{item.nome}</td>
+                                <td>{item.senha}</td>
                                 <td>{item.genero}</td>
                                 <td>{item.idade}</td>
                                 <td>{item.contacto}</td>

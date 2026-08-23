@@ -7,36 +7,31 @@ import { LuCalendarCheck2 } from "react-icons/lu";
 import Footer from '../components/footer';
 import Overlay from '../components/overlay';
 import Modal from '../components/modal2/modal';
-import { useGeolocation } from '../../hooks/useGeoLocation';
-import Popup from '../components/popup2/popup';
 
 
 function Carinho_atestado(){
-    const { loading, error, coordinates } = useGeolocation();
     const navigate = useNavigate();
     const [open, setOpen] = useState(false);
     const [pac, setPac] = useState(sessionStorage.getItem('pac'));
     const [atestados, setAtestados] = useState([]);
     const [status, setStatus] = useState(false);
-    const [openPoup, setOpenPopup] = useState(false);
-    const [popupMessage, setPopupMessage] = useState("");
-    
-    const mymap = ()=>{
-        setOpenPopup(true)
-       setPopupMessage('Partilhar minha localizaçao para usar os serviços de entrega') ;
-       alert(coordinates.latitude)
-        
-    };
-   
+    const [alerta, setAlerta] = useState("")
+
+    const usuario = localStorage.getItem('usuario')
+
     useEffect(() => {
         async function carregarDados() {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/solic_atestado/${pac}`);
             const data = await response.json();
+            if(response.status !== 200){
+              setAlerta("Nenhum pedido submetido para atestado medico!")
+               return; 
+            };
             setAtestados(data);
         }
         carregarDados();
     }, []);
-
+    
     return (
        <div className={styles.container}>
             <div className={styles.div}>
@@ -46,7 +41,7 @@ function Carinho_atestado(){
                     <div className={styles.divmenu}></div>
                 </div>
                 <h2 className={styles.titlo}>SelfMed</h2>
-                <FaUserCircle className={styles.avatar}/><span className={styles.spanUsuario}>Usuario</span>
+                <FaUserCircle className={styles.avatar}/><span className={styles.spanUsuario}>{usuario}</span>
                 <Overlay onClose={()=>setOpen(false)} className={`${styles.overlar} ${ open ? styles.overlayW : ""}`}></Overlay>
             </div>
             <div className={styles.containerDi}>
@@ -58,6 +53,7 @@ function Carinho_atestado(){
             </div>
             
             <div className={styles.content}>
+                <h3>{alerta}</h3>
                 <div className={styles.divC}>
                     {atestados.map((item)=>(
                         <div key={item.id}  className={styles.card}>
@@ -66,17 +62,13 @@ function Carinho_atestado(){
                             <p><b>Nome:</b> {item.cliente} <br />
                                 <b>Clinica:</b> {item.clinica} <br/> 
                                 <b>Emitido:</b> {item.data} <br />
-                                <b>Status:</b> {!item.status ?(<><FaSpinner className={styles.spin}/> Verificando pedido! <span onClick={mymap}>delivery</span></>):
+                                <b>Status:</b> {item.status ?(<><FaSpinner className={styles.spin}/> Verificando pedido!</>):
                                 (<><FaCheckCircle className={styles.iconStatus}/> Disponivel</>) }
                             </p>
-                            
                         </div>
                     </div>
                     ))}
-                    
                 </div>
-                <Popup open={openPoup} onClose={()=>setOpenPopup(false)} message={popupMessage}></Popup>
-
             </div>
             <footer className={styles.footer}>@ tegs 2026</footer>
         </div>

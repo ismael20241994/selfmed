@@ -159,26 +159,27 @@ export async function getConsultas (params){
 
 export async function saveRegis(params) {
   try{
+    
     const sql = `INSERT INTO self_user(
       nome,contacto,email,senha,pac) VALUES (?,?,?,?,?)`;
     const [result] = await pool.query(sql,
       [params.nome, params.contacto, params.email, params.senha, params.pac]);
     if(result.affectedRows > 0){
       return{
-        status: true,
+        success: true,
         message: params.pac
       };
     }
 
     return{
-      status: false,
+      success: false,
       message: 'erro na criação da conta!'
     }
     
   }catch(err){
     console.log(err)
      return{
-      status:500,
+      success:false,
       message:'error na criação da conta!'
     }
   }
@@ -200,8 +201,10 @@ export async function getUser(params) {
 
     return {
       success: true,
-      data: 'Login sucess!'
+      data: rows
     }
+
+    console.log(rows)
 
   }catch(err){
      return{
@@ -283,7 +286,7 @@ export async function pacDate(params) {
 export async function  deletar(params) {
   try{
     const [result] = await pool.query(
-      'DELETE FROM bigdb WHERE cnsId = ?',
+      'DELETE FROM bigdb WHERE id = ?',
       [params]
     );
 
@@ -363,7 +366,7 @@ export async function updateEstado(params) {
     const [result] = await pool.query(`
       UPDATE bigdb
         SET estado = ?
-        WHERE cnsId = ?
+        WHERE id = ?
         `,
       [params.estado, params.id]
   
@@ -383,7 +386,7 @@ export async function updateEstado(params) {
     };
   }catch(err){
     return{
-      succes: false,
+      success: false,
       message: 'erro na actualizacao de dados!'
     }
   } 
