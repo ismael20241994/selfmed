@@ -1,22 +1,16 @@
 .form{
     box-sizing: border-box;
     border-radius: 5px;
-    padding: 10px;
+    padding: 4px;
 }
 
-.h2, .h3{
-    color: black;
-}
-
-label{
-    display: block;
-    color: black;
+.form label{
+    font-size: small;
 }
 
 .input{
     width: 100%;
-    padding: 2.5%;
-    margin: 8px 0;
+    padding: 10px;
     display: inline-block;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -27,21 +21,28 @@ label{
     width: 100%;
     background-color: #4CAF50;
     color: white;
-    padding: 3%;
+    padding: 10px;
     margin: 8px 0;
-    border: 1px solid black;
-    border-radius: 4px;
+    border: 1px solid gainsboro;
+    border-radius: 8px;
     cursor: pointer;
 }
 
 .h2,.h3{
     text-align: center;
-    color: black;
-    margin-top: -0.5%;
 }
-
+.conteiner_btnlog{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
 .btnlog{
-    margin: 0 8px;
+    position: relative;
+    width: 90px;
+    left: 14px;
+    padding: 4px;
+    border: 1px solid white;
+    border-radius: 8px;
 }
 
 .alerta{
@@ -72,6 +73,23 @@ label{
 .ifh2{
   color: black;  
 }
+
+.div{
+    border: solid 1px white;
+    border-radius: 4px;
+}
+
+.icon{
+    font-size: 60px;
+    color: #4CAF50;
+}
+
+.footer{
+  background: rgba(199, 215, 230, 0);
+  color: rgba(0, 0, 0, 0.39);
+  font-size: smaller;
+  border: none;
+}
 @media (min-width: 576px) {
     .alerta{
         color: red;
@@ -96,11 +114,3 @@ label{
     }
 }
 
-.div{
-    margin-top: -8%;
-}
-
-.icon{
-    font-size: 60px;
-    color: #4CAF50;
-}

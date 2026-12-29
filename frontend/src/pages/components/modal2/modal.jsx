@@ -1,7 +1,5 @@
-import { Children, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from './Modal.module.css';
-
 
 function Modal({isOpen, onClose,children}){
     if(!isOpen) return null;

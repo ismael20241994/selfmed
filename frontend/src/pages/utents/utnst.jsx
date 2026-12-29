@@ -1,7 +1,6 @@
 import styles from './Utnts.module.css';
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from "react-router-dom";
-import Footer from '../components/footer';
 import Modal from '../components/modal2/modal';
 import { FaUserDoctor, FaCalendarDays} from "react-icons/fa6";
 import {FaClock, FaCheckCircle, FaTimesCircle, FaFileSignature,
@@ -9,7 +8,7 @@ FaFileAlt,FaCalendarCheck, FaPlus,FaUserCircle} from "react-icons/fa";
 import { LuCalendarCheck2 } from "react-icons/lu";
 import Popup from '../components/popup/popup';
 import Overlay from '../components/overlay';
-import Avatar from "react-avatar";
+import { useAuth } from '../hooks/AuthContext';
 
 function Pac (){
     const navigate = useNavigate();
@@ -42,8 +41,7 @@ function Pac (){
     const data={status: popup.type};
     const Icon = icons[data.status];
     const [open, setOpen] = useState(false);
-
-    const usuario = localStorage.getItem('usuario');
+    const {user} = useAuth();
     
     useEffect(() => {
         async function carregarDados() {
@@ -168,13 +166,11 @@ function Pac (){
         setPopup({type: 'error', open:true})
         setAlerta('Error Interno'); 
         return;
-
        }
     }
   
     return(
         <div className={styles.container}>
-
             <div className={styles.div}>
                 <div onClick={()=>setOpen(true)} className={styles.div}>
                     <div className={styles.divmenu}></div>
@@ -182,32 +178,18 @@ function Pac (){
                     <div className={styles.divmenu}></div>
                 </div>
                 <h2 className={styles.titlo}>SelfMed</h2>
-                <FaUserCircle className={styles.avatar}/><span className={styles.spanUsuario}>{usuario}</span>
+                <FaUserCircle className={styles.avatar}/><span className={styles.spanUsuario}>{user.nome}</span>
                 <Overlay onClose={()=>setOpen(false)} className={`${styles.overlar} ${ open ? styles.overlayW : ""}`}></Overlay>
             </div>
-            <div className={styles.containerDi}>
-                <div onClick={()=>navigate('#')} className={styles.divIcon}><FaFileSignature  className={`${ !activo ? styles.navIconActive : ""}`}/><br /><span className={styles.spanIcon}>Agendar</span></div>
-                <div onClick={()=>navigate('/list')} className={styles.divIcon}><LuCalendarCheck2 className={styles.navIcon}/><br /><span>Agendadas</span></div>
-                <div onClick={()=>navigate('/atestado')} className={styles.divIcon}><FaFileAlt className={styles.navIcon}/><br /><span>Atestado</span></div>
-                <div onClick={()=>alert('Recurso temporariamente indisponivel')} className={styles.divIcon}><FaPlus className={styles.navIcon}/><br /><span>Farmacia</span></div>
+            <div className={styles.containerDi}> 
+                <div onClick={()=>navigate('#')} className={styles.divIcon}><FaFileSignature  className={styles.icon}/><br /><span className={styles.spanIcon}>Agendar Consultas</span></div>
+                <div onClick={()=>navigate('/list')} className={styles.divIcon}><LuCalendarCheck2 className={styles.icon}/><br /><span>Consultas Agendadas</span></div>
+                <div onClick={()=>navigate('/atestado')} className={styles.divIcon}><FaFileAlt className={styles.icon}/><br /><span>Solicitar Atestado</span></div>
+                <div onClick={()=>navigate('/user_farm')} className={styles.divIcon}><FaPlus className={styles.icon}/><br /><span>Farmacia</span></div>
             </div>
-                <div className={`${menu ? styles.menusupshow : styles.menusuphiden }`}>
-                    <Link to="#" className={styles.link}>Agendar</Link>
-                    <Link to="/list" className={styles.link}>Agendadas</Link>
-                    <Link to="#" className={styles.link}>Atestado Medicos</Link>
-                    <Link to="#" className={styles.link}>Farmacia</Link>
-                </div>
-                <nav className={styles.nav}>
-                    <ul>
-                        <li className={styles.ul}><Link to="#" className={styles.link}>Agendar Consultas</Link></li>
-                        <li className={styles.ul}><Link to="/list" className={styles.link}>Minhas Consultas</Link></li>
-                        <li className={styles.ul}><Link to="#" className={styles.link}>Atestado Medicos</Link></li>
-                        <li className={styles.ul}><Link to="#" className={styles.link}>Farmacia</Link></li>
-                    </ul>
-                </nav>
-            
+                            
             <div className={styles.content}>
-                <form className={styles.FormselectInpt}>
+                <form className={styles.formselectInpt}>
                     <select onChange={handleChange} className={styles.selectInpt}>
                         <option value="">Selecionar Especialidade</option>
                         {opcoes.map((opcao)=>(
@@ -215,37 +197,13 @@ function Pac (){
                         ))}
                     </select> 
                 </form>
-                <h2 style={{textAlign: "center"}}>Agendar Consultas</h2>
-                <div className={styles.tablecontainer}>
-                    <table className={styles.table}>
-                        <thead>
-                            <tr>
-                                <th>Nome da Clinica</th>
-                                <th>Especialidade</th>
-                                <th> Medico</th>
-                                <th>Dias da Consulta</th>
-                                <th>Horario</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {especialidade.map((item)=>(
-                            <tr key={item.id} onClick={()=>handleClick(item)}>
-                                <td>{item.nome}</td>
-                                <td>{item.especialidade}</td>
-                                <td>{item.md}</td>
-                                <td>{item.dia}</td>
-                                <td>{item.hora}</td>
-                            </tr>
-                            ))}
-                        </tbody>
-                    </table> 
+
+                <div className={styles.card_container}>
                     <div className={styles.divC}>
                         {especialidade.map((item)=>(
                             <div key={item.id} className={styles.card} onClick={()=>handleClick(item)}>
-                                {/*<img src={logo} alt="SelfMed - Sua saúde digital" width={100} />*/}
                                 <p className={styles.nomeClin}><b>{item.nome}</b></p> 
                                 <div className={styles.contentCard}>
-                                    {/*<p className={styles.nomeClin}><b>{item.nome}</b></p>*/} 
                                     <FaUserDoctor className={styles.icone} /> <span><b>{item.md}</b></span> <br/>
                                     <FaCalendarDays className={styles.icone}/> <span>{item.dia}</span> <br/>
                                     <FaClock className={styles.icone}/> <span>{item.hora}</span><br /> 
@@ -255,8 +213,9 @@ function Pac (){
                             </div>
                         ))}
                     </div>
-               
-                    <Modal isOpen={isOpen} onClose={()=>setIsopen(false)}>
+                </div> 
+
+                <Modal isOpen={isOpen} onClose={()=>setIsopen(false)}>
                         <form className={styles.form} onSubmit={handleSubmit}>
                             <span className={`${styles.label} ${styles.ferstlabel}`}>Nome Completo*</span>
                             <input type="text" name="nome" value={inputs.nome} onChange={handleChangeModal}  placeholder='Nome Completo:'/>
@@ -297,11 +256,10 @@ function Pac (){
                         <div className={styles.conteiIcon}><Icon className={styles[popup.type]}/></div>
                         {popup.message}
                     </Popup>
-                </div>
+                
                 <p className={styles.alerta}>{alertaGeral}</p>
 
             </div>
-            <footer className={styles.footer}>@ tegs 2026</footer>
         </div>
     )
 

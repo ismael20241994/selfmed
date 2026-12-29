@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState,useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Modal from '../components/modal3/modal';
+import Modal from '../components/login_modal';
 import styles from './Login.module.css'
 import Popup from '../components/popup/popup';
 import { Loader, LoaderCircule } from '../components/loader/loader';
-import {FaCheckCircle} from 'react-icons/fa'
+import {FaCheckCircle} from 'react-icons/fa';
+import {useAuth} from '../hooks/AuthContext';
 
 function Login(){
     const navigate = useNavigate();
@@ -13,10 +14,10 @@ function Login(){
     const [activeTabe, setActiveTab] = useState("Login");
     const login = ["Login", "Criar Conta"];
     const [alertaStatus, setAlertStatus] = useState("")
-     const [alerta, setAlerta] = useState('');
-     const [ifoPopup, setInfoPopup] = useState("");
-     const [infState,setInfoState] = useState("");
-     const [loader, setLoader] = useState(false);
+    const [alerta, setAlerta] = useState('');
+    const [ifoPopup, setInfoPopup] = useState("");
+    const [infState,setInfoState] = useState("");
+    const [loader, setLoader] = useState(false);
     const [regform,setregForm] = useState({
         usuario:"",
         contacto:"",
@@ -29,7 +30,11 @@ function Login(){
         usuario: "",
         senha: "",
     });
-    
+
+    const {logar,user} = useAuth() // Actualisar o estado o usuario no Context da aplicação.
+   // if(!user) { return <h3> Carregando</h3>}
+
+    //const socket = criarSocket(user.id)
     const handleChange = (e)=>{
         setForm({
             ...form,
@@ -58,7 +63,8 @@ function Login(){
             setTimeout(()=>setAlerta(""),3000);
             return;
         }
-        setLoader(true);
+
+        setLoader(true)
         try{
             const res = await fetch(`${import.meta.env.VITE_API_URL}/login`,
             {
@@ -69,46 +75,25 @@ function Login(){
             }
             );
             
-            const data = await res.json();
-
+            const resposta= await res.json();
             if (res.status !== 200) {
                 setLoader(false);
-                setAlerta(data.message);
+                setAlerta(resposta.message);
                 setAlertStatus('error');
                 setTimeout(()=>setAlerta(""),3000);
                 return;
             }
-            
-            sessionStorage.setItem('pac',form.usuario);
-            localStorage.setItem('usuario', data.data[0].nome)
-            localStorage.setItem('token', data.token);
-            const token = localStorage.getItem('token');
-            
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/auth`,{
-                method: "GET",
-                headers:{
-                    Authorization: `Bearer ${token}`
-                }
-            });
-          
-            if(response.status !== 200){
-                localStorage.removeItem('token');
-                return navigate('/')
-            }
-            
-            setTimeout(()=>{
-                navigate('/pac')
-            },5000)
-            
-        }catch(error){
-            
+            logar(resposta.usuario);
+            navigate('/pac');
+                
+        }catch(err){
+            console.log('err:',err.message)
             setLoader(false);
             setAlerta('Erro ão conectar com servidor');
-            console.log('error de login:',error.message)
             setTimeout(()=>setAlerta(""),3000)
         }
     };
-
+    // Scripsts para registrar contra...
     const handleChangereg = (e)=>{
         setregForm({
             ...regform,
@@ -181,8 +166,8 @@ function Login(){
                 contacto:"",
                 email:"",
                 confirSenha: "",
-
             })
+
             const data = await res.json();
 
             if (res.status !== 200) {
@@ -199,7 +184,7 @@ function Login(){
            setInfoPopup(data)
             //setTimeout(()=>setAlerta(""),5000);
             
-        }catch(error){
+        }catch(err){
             setLoader(false)
             setAlerta('Erro ão conectar com servidor');
             setTimeout(()=>setAlerta(""),3000)
@@ -213,48 +198,57 @@ function Login(){
     return(
         <>
             <Modal isOpen={isOpen} >
-                
                 {activeTabe === "Login" && (
-                    <div> <h2 className={styles.h2}>Bem vindo a self-Medi!</h2>
+                    <div className={styles.div}> <h2 className={styles.h2}>Bem vindo a self-Medi!</h2>
                     <h3 className={styles.h3}>Fazer Login</h3>
                     <form  onSubmit={handleSubmit} className={styles.form}>
                         <label htmlFor='user'>Usuario</label>
                         <input type="text" id='user' onChange={handleChange} value={form.usuario} name="usuario" className={styles.input}/>
                         <label htmlFor='senha'>Senha</label>
                         <input type="password" id='senha' onChange={handleChange} value={form.senha} name="senha" className={styles.input}/>
-                        <button className={styles.btnform}>Entrar</button>
+                        <button className={styles.btnform} >Entrar</button>
                     </form>
                     </div>
                 )}
 
                 {activeTabe === "Criar Conta" && (
-                    <div className={styles.div}> <h2 className={styles.h2}>Ainda não tens Conta?</h2>
-                    <h3 className={styles.h3}>Informar dados para Criação de Conta</h3>
+                    <div className={styles.div}>
+                        <h2 className={styles.h2}>Ainda não tenho conta</h2>
+                        <h3 className={styles.h3}>Criar Conta</h3>
                     <form  onSubmit={handleSubmitreg} className={styles.form}>
+                        <label htmlFor="">Nome Completo</label>
                         <input type="text" onChange={handleChangereg} value={regform.usuario} name="usuario" placeholder='Nome Completo' className={styles.input}/>
+                        <label htmlFor="">Contacto</label>
                         <input type="text" onChange={handleChangereg} value={regform.contacto} name="contacto" placeholder='Contacto' className={styles.input}/>
+                        <label htmlFor="">Email</label>
                         <input type="email"  onChange={handleChangereg} name="email" value={regform.email}  placeholder='Email' className={styles.input}/>
+                        <label htmlFor="">Definir Senha</label>
                         <input type="text" onChange={handleChangereg} value={regform.senha} name="senha" placeholder='Digitar Senha' className={styles.input}/>
+                        <label htmlFor="">Confirmar Senha</label>
                         <input type='text' onChange={handleChangereg} value={regform.confirSenha} name="confirSenha" placeholder='Confirmar Senha'className={styles.input}/>
                         <button className={styles.btnform}>Criar Conta</button>
                     </form>
-                    
                     </div>
                 )}
                 {loader && (<LoaderCircule/>)} 
                 <p className={styles.alerta}>{alerta}</p>
-                {login.map((estado)=>(
-                    <button  key={estado}
-                    className={`${styles.btnlog} ${activeTabe === estado ? styles.active : ""}`}
-                    onClick={()=>setActiveTab(estado)}>{estado}</button>
-                ))}
-                <button className={styles.btnresend} onClick={reenviarMailer}>Reenviar email</button>
-                <Popup open={open} onClose={()=>setOpen(false)}>
-                    <h2 className={styles.ifh2}>{infState}</h2>
-                    <FaCheckCircle className={styles.icon}/>
-                    <p>{ifoPopup}</p>
-                </Popup>
+                <div className={styles.conteiner_btnlog}>
+                     {login.map((estado)=>(
+                        <button  key={estado}
+                        className={`${styles.btnlog} ${activeTabe === estado ? styles.active : ""}`}
+                        onClick={()=>setActiveTab(estado)}>{estado}</button>
+                    ))}
+                    <button className={styles.btnlog} onClick={reenviarMailer}>Reenviar email</button>
+                </div>
+               
+                
             </Modal>
+            <Popup open={open} onClose={()=>setOpen(false)}>
+                <h2 className={styles.ifh2}>{infState}</h2>
+                <FaCheckCircle className={styles.icon}/>
+                <p>{ifoPopup}</p>
+            </Popup>
+            <footer className={styles.footer}>from Microtegs 2026</footer>
         </>
     )
 }

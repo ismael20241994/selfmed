@@ -1,0 +1,217 @@
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, [col-start] 1fr);
+  gap: 0px;
+}
+
+.container > * {
+  
+  grid-column: col-start / span 12;
+}
+
+.divContainer{
+  display: inline-block;
+  border: 1px solid #E3E7EE;
+  background: skyblue;
+  padding: 10px;
+
+}
+
+.div{
+  display: inline-block;
+
+}
+
+.divmenu {
+  width: 35px;
+  height: 5px;
+  background-color: black;
+  margin: 6px 0;
+}
+.titlo{
+  display:inline-block;
+  position: absolute;
+  left: 60px;
+  top: 0px;
+  color:black;
+}
+.divForUser{
+  display: inline-block;
+  position: absolute;
+  right: 16px;
+  top: 4px;
+}
+.avatar{
+  display: block;
+  position: relative;
+  left: 0;
+  top:  0;
+  font-size: 36px;
+  width: 60px;
+  margin: auto;
+}
+.spanUsuario{
+  display: block;
+  position: relative;
+  font-size: 12px;
+}
+.overlar{
+  width: 0;
+}
+.overlayW{
+  width: 76%;
+}
+
+.teste{
+  display: flex;
+  gap: 12px;
+  position: relative;
+  top: 6px;
+  padding: 4px 0 0 4px;
+  border: solid 1px;
+  height: 480px;
+  border: solid 2px #ddd;
+}
+
+.horizontal_flax_conteiner{
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  padding: 4px;
+  position: relative;
+  left: 5px;
+  gap: 8px;
+  width: 130px;
+  height: 460px;
+  border: solid 1px grey;
+  border-radius: 6px;
+}
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+  transition: 0.3s;
+  width: auto;
+  /*height: auto;*/
+  border-radius: 6px;
+  border: 1px solid skyblue;
+  cursor: pointer;
+  position: relative;
+  top: 3px;
+  bottom: 3px;
+ 
+}
+.card:hover{
+  background: gainsboro;
+}
+.card h3{
+  text-align: center;
+}
+
+.contentCard {
+  background: #E3E7EE; 
+  padding-bottom: 0.01px; 
+  border-radius: 3px;
+}
+
+.container_for_addProduts{
+  position: relative;
+  border: solid 2px gainsboro;
+  border-radius: 6px;
+  width: 300px;
+  height: 460px;
+}
+
+.form{
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 16px;
+  height: inherit;
+}
+.label {display: block;}
+
+.inputs{
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.input_submit{
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.input_submit:hover{
+  background-color: #45a049;
+}
+
+.container_for_display_produts{
+  border: solid 2px gainsboro;
+  overflow-y: auto;
+  border-radius: 6px;
+  position: relative;
+  height: 460px;
+  width: 80%;
+}
+
+.table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  position: relative;
+}
+
+.table th{
+  overflow-y: auto;
+  position: sticky;
+  padding: 8px;
+  text-align: left;
+  background: skyblue;
+  z-index: 1;
+  text-align: left;
+}
+
+.table td{
+  border: none;
+  border-bottom: 1px solid gainsboro; 
+}
+
+.editSpan{
+  display: inline-block;
+  width: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: solid 2px gainsboro;
+  color: red;
+  font-size: smaller;
+  
+}
+
+.editSpan:hover{
+  color: black;
+}
+
+.modalForm{
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+  width: 30%;
+}
+
+.modalForm > .inputs{
+  border: solid 1px #ccc
+}
+
+.disabled_Inputs{
+ font-size: larger;
+}

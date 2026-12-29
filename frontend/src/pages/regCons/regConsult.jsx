@@ -27,7 +27,6 @@ function Regc(){
             return;
            } 
            setAllPacs(data);
-           
         }
         carregarDados();
     },[actualizar]);
@@ -55,7 +54,6 @@ function Regc(){
                 setAlerta(data.message)
             };
           setAlerta(data)
-          console.log(data)
           setIsOpen(false)
           setActualizar((act)=>!act)
         }catch(err){

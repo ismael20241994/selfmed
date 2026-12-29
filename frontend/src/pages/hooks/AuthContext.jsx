@@ -1,59 +1,65 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState,useReducer } from "react";
+export const AuthContext = createContext();
 
-
-const AuthContext = createContext();
-
-export function AuthProvider({ children }) {
+export function AuthProvider({children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
-
+  const [loading, setLoading] = useState(true);
+ 
   async function checkAuth() {
-    const token = localStorage.getItem("token");
-    
-
-    if (!token) {
-      setLoading(false);
-      return;
-    }
-
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
+      // ate aqui o token é enviando directamente pelo navegador;
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth`, 
+        {
+          credentials: "include"
+        }
+      );
+      
       const resposta = await response.json();
-      setUser(resposta.success);
-    } catch (error) {
-      localStorage.removeItem("token");
-      setUser(null);
-    }
+      console.log(resposta)
+      if(!response.ok){
+        setUser(null);
+        return;
+      }
 
+      setUser(resposta);
+
+    } catch (err) {
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }   
+  }
+
+  // useEffect executa qundo aplicação incia;
+  useEffect(() => {
+   checkAuth();
+  },[]);
+
+  function logar(dadosUsuario) {
+    console.log(dadosUsuario)
+    setUser(dadosUsuario);
     setLoading(false);
   }
 
-  useEffect(() => {
-    checkAuth();
-  }, []);
-
   function logout() {
-    localStorage.removeItem("token");
     setUser(null);
   }
-
+  
   return (
-    <AuthContext.Provider
+    <AuthContext
       value={{
         user,
-        loading,
         logout,
-        isAuthenticated: !!user,
+        loading,
+        logar,
+        isAuthenticated: !!user
       }}>
       {children}
-    </AuthContext.Provider>
+    </AuthContext>
   );
 }
+
+
 
 export function useAuth() {
   return useContext(AuthContext);

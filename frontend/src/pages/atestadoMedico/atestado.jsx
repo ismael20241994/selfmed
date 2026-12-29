@@ -142,7 +142,7 @@ function Atestado(){
                 <div onClick={()=>navigate('/list')} className={styles.divIcon}><LuCalendarCheck2 className={styles.navIcon}/><br /><span>Agendadas</span></div>
                 <div onClick={()=>navigate('/atestado')} className={styles.divIcon}><FaFileAlt className={`${ !activo ? styles.navIconActive : ""}`}/><br /><span>Atestado</span></div>
                 <div onClick={()=>alert('Recurso temporariamente indisponivel')} className={styles.divIcon}><FaPlus className={styles.navIcon}/><br /><span>Farmacia</span></div>
-                <div onClick={()=>navigate('/Car_atestado')} className={`${styles.divIconCarinho}`}><FaShoppingCart className={styles.navIconCarinho}/><span className={styles.spanCarinho}>3</span></div>
+                <div onClick={()=>navigate('/Car_atestado')} className={`${styles.divIconCarinho}`}><FaShoppingCart className={styles.navIconCarinho}/><span className={styles.spanCarinho}></span></div>
             </div>
             
             <div className={styles.content}>
