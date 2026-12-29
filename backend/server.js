@@ -1,8 +1,8 @@
 import {createServer} from 'http';
 import app from './src/app.js';
+import {initSocket} from './src/socket/sockets.js'
 
 // Create a server object
-const server = createServer(app);
  /*   
   //console.log(query)
   //console.log(pathname)
@@ -73,7 +73,11 @@ const server = createServer(app);
 
 // Define the port to listen on const PORT = 3000;
 const PORT = process.env.PORT || 3000;
+const server = createServer(app);
+
+initSocket(server);
 // Start the server and listen on the specified port
+
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running at http://localhost:${PORT}/`);
 });

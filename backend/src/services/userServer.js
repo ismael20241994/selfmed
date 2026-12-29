@@ -6,7 +6,6 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export async function saveData(data) {
-
   try{
     if (!data.imagem) {
       throw new Error("Imagem obrigatória");
@@ -107,27 +106,78 @@ export async function userLogin(params) {
         message: resposta.message
       }
     };
-
+    const payload = {
+      pac: resposta.data[0].pac,
+      senha: resposta.data[0].senha,
+      role: resposta.data[0].role,
+      nome: resposta.data[0].nome
+    };
     const token = jwt.sign(
-      {
-        pac: dados.pac,
-        senha: dados.senha
-      },
+      payload,
       JWT_SECRET,
       { expiresIn: '1h' }
     );
 
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+      path: "/"
+    });
+
+    
     return{
       success: resposta.success,
-      data: resposta.data,
+      data: resposta.data[0],
       token
     }
     
   }catch(err){
-    //console.log(err.message)
+    console.log(err.message)
     return{
       success: false,
       message: 'Error interno do servidor'
     }
   }
 }
+
+export async function  roles_login(params) {
+ const JWT_SECRET = process.env.JWT_SECRET;
+  const dados = {
+    email: params.usuario.trim(),
+    senha: params.senha.trim()
+  };
+  try{
+    const resposta = await getUser_role(dados);
+    if(!resposta.success){
+      return{
+        success: resposta.success,
+        message: resposta.message
+      }
+    };
+   
+    const payload = {
+      email: resposta.data[0].email,
+      senha: resposta.data[0].senha,
+      role: resposta.data[0].role,
+      id: resposta.data[0].roleId,
+      nome: resposta.data[0].nome
+    };
+    const token = jwt.sign(
+      payload,
+      JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+
+    return{
+      success: resposta.success,
+      token
+    }
+    
+  }catch(err){
+    return{
+      success: false,
+      message: 'Error interno do servidor'
+    }
+  }}

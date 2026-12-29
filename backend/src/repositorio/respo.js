@@ -187,9 +187,13 @@ export async function saveRegis(params) {
 
 export async function getUser(params) {
   try{
+    const dados = {
+    usuario: params.usuario.trim(),
+    senha: params.senha.trim()
+  };
     const [rows] = await pool.query(
-      'SELECT * FROM self_user WHERE  pac = ? AND senha = ?',
-      [params.pac, params.senha]
+      'SELECT * FROM self_user WHERE  roleId = ? AND senha = ?',
+      [dados.usuario, dados.senha]
     );
 
     if(rows.length === 0) {
@@ -198,13 +202,11 @@ export async function getUser(params) {
         message: 'Usuario não encontrado' 
       }
     };
-
     return {
       success: true,
       data: rows
     }
 
-    console.log(rows)
 
   }catch(err){
      return{
@@ -584,3 +586,283 @@ export async function update_atestado(params) {
     }
   }
 }
+
+ export async function getUser_farm (params){
+  const dados = {
+    usuario: params.usuario.trim(),
+    senha: params.senha.trim()
+  };
+  try{
+    const [rows] = await pool.query(
+      'SELECT * FROM user_role WHERE  email = ? AND senha = ?',
+      [dados.usuario, dados.senha]
+    );
+
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Usuario não encontrado' 
+      }
+    };
+
+    return {
+      success: true,
+      data: rows
+    }
+
+  }catch(err){
+     return{
+      success:false,
+      message:'error ao buscar dados!'
+    }
+  }
+ }
+
+ export async function get_All_User_role(pedido){
+    try{
+    const [rows] = await pool.query(
+      `SELECT user_role.nome, user_role.roleId, user_role.lat, user_role.lon,user_role.tefone
+      FROM user_role
+      INNER JOIN big_role_produt ON user_role.roleId = big_role_produt.user
+      WHERE big_role_produt.produt_nome = ? `,[pedido]
+    );
+
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Usuario não encontrado' 
+      }
+    };
+    return {
+      success: true,
+      data: rows
+    }
+
+  }catch(err){
+     return{
+      success:false,
+      message:err.message
+    }
+  }
+ }
+
+ export async function get_produts_farmac() {
+  try{
+    const [rows] = await pool.query(
+      'SELECT * FROM db_produts' 
+    );
+
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Dados não encontrado' 
+      }
+    };
+
+    return{
+      success: true,
+      data: rows
+    }
+  }catch(err){
+    return{
+      success: false,
+      message: err.message
+    }
+  }
+ }
+
+ export async function save_data_produt_repo (data,farm){
+  const produts = data[0];
+     try {
+    const sql = `INSERT INTO pedidos_farm(
+      produt_name,produt_preço,produt_forma,user) VALUES (?,?,?,?)`;
+    const [result] = await pool.query(sql,
+      [produts.nome, produts.price, produts.forma, farm]);
+    if(result.affectedRows === 0){
+      return{
+        success: false,
+        message: 'Erro na submisão do pedido'
+      };
+      //console.log('Erro na submisão do pedido')
+    }
+    return{
+      success: true,
+      data: 'Pedido submetido com sucesso!'
+    }
+   //console.log('Pedido submetido com sucesso!')
+  }catch(err){
+     return{
+      success:false,
+      message:'Erro interno do servidor'
+    }
+  }
+
+ };
+
+ export async function db_get_pedidos (user){
+    try{
+    const [rows] = await pool.query(
+      'SELECT * FROM pedidos_farm WHERE user = ?', 
+      [user]
+    );
+
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Dados não encontrado' 
+      }
+    };
+
+    return{
+      success: true,
+      data: rows
+    }
+  }catch(err){
+    return{
+      success: false,
+      message: err.message
+    }
+  }
+ }
+
+ export async function save_produts_in_big_role_produt (dados){
+    try {
+    const [rows] = await pool.query(
+      `SELECT produt_nome FROM big_role_produt WHERE produt_nome = ? AND user = ?`,
+      [dados.nome, dados.user]
+    );
+    if(rows.length > 0) {
+      return {
+        success: false,
+        message: 'Produto já existe' 
+      }
+    };
+  
+    const sql = `INSERT INTO big_role_produt(
+      produt_nome,produt_price,forma,marca, stock, user) VALUES (?,?,?,?,?,?)`;
+    const [result] = await pool.query(sql,
+      [dados.nome, dados.preco, dados.forma, dados.marca, dados.stock, dados.user]);
+    if(result.affectedRows === 0){
+      return{
+        success: false,
+        message: 'Erro na submisão do pedido'
+      };
+    }
+    return{
+      success: true,
+      data: 'Dados salvos com sucesso!'
+    }
+  }catch(err){
+     return{
+      success:false,
+      message:'Erro interno do servidor'
+    }
+  }
+ }
+
+ export async function get_big_role_produt(user){
+    try{
+      if(!user) return;
+    const [rows] = await pool.query(
+      `SELECT * FROM big_role_produt WHERE user = ${user}`
+    );
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Dados não encontrado' 
+      }
+    };
+
+    return{
+      success: true,
+      data: rows
+    }
+  }catch(err){
+    return{
+      success: false,
+      message: err.message
+    }
+  }
+ }
+
+ export async function big_role_produt_update(dados) {
+   try{
+    const user = dados.usuario_idProduto.usuario;
+    const produtId = dados.usuario_idProduto.produtId;
+    const [result] = await pool.query(`
+      UPDATE big_role_produt
+        SET produt_price = ?, forma = ?, marca = ?, stock = ?
+        WHERE user = ? AND id = ?
+        `,
+      [dados.preco, dados.forma, dados.marca, dados.stock, user, produtId]
+    );
+
+    if (result.affectedRows === 0) {
+      return {
+        success: false,
+        message: "Erro na actualização de dados"
+      };
+    }
+    return {
+      success: true,
+      data: "Dadados actualizados com sucesso",
+      
+    };
+
+  }catch(err){
+    return{
+      succes: false,
+      message: err.message
+    }
+  }
+}
+
+ export async function get_produt(dados){
+    try{
+    const [rows] = await pool.query(
+      `SELECT id, produt_nome, produt_price, forma, marca FROM big_role_produt WHERE user = ? AND produt_nome = ?`,
+      [dados.user, dados.produt]
+    );
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Dados não encontrado' 
+      }
+    };
+    return{
+      success: true,
+      data: rows,
+    }
+  }catch(err){
+    return{
+      success: false,
+      message: err.message
+    }
+  }
+ }
+
+ export async function get_search_produt(dados){
+  try{
+    const [rows] = await pool.query(
+      `SELECT * FROM db_produts WHERE nome LIKE ?`,
+      [`${dados}%`]
+    );
+    
+    if(rows.length === 0) {
+      return {
+        success: false,
+        message: 'Dados não encontrado' 
+      }
+    };
+
+    return{
+      success: true,
+      data: rows,
+    } 
+  }catch(err){
+    return{
+      success: false,
+      message: err.message
+    }
+  }
+ }
