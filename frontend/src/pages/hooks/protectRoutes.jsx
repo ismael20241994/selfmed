@@ -1,14 +1,48 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "./AuthContext";
+import {useAuth} from "./AuthContext";
+import { useState } from "react";
 
 export default function PrivateRoute() {
-   const { isAuthenticated, loading } = useAuth();
+  const {user,state,loading,isAuthenticated} = useAuth();
+  const [msg, setMsg] = useState('');
+  const [msg1, setMsg1] = useState('');
 
-  if (loading) {
-    return <h1>Verificando acesso...</h1>;
+   
+  if(!user) {
+    setTimeout(()=>{
+      setMsg('Acesso recusado, Faça Login! ');
+
+    },4000)
+    return<>
+      <h1>Verificando acesso...</h1>
+      <p>{msg}</p>
+    </> 
   }
 
-  return isAuthenticated 
-    ? <Outlet /> 
-    : <Navigate to="/" replace />;
+ const role = user.role; // para renderizar sub condições.
+
+  switch(user.role){
+    case 'user':
+      return isAuthenticated 
+        ? <Outlet />
+        : <Navigate to="/" replace />;
+    break;
+    case 'farm':
+      return isAuthenticated 
+      ? <Outlet />
+      : <Navigate to="/farmacia" replace />;
+    break;
+  }
+      
 }
+    
+   
+  
+    
+      
+  
+
+ 
+
+
+

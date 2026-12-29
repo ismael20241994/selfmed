@@ -7,7 +7,6 @@ export function useGeolocation() {
     coordinates: null,
   });
 
-  
   useEffect(() => {
     if (!navigator.geolocation) {
       setState({
@@ -18,7 +17,6 @@ export function useGeolocation() {
 
       return;
     }
-
     const watchId = navigator.geolocation.watchPosition(
       (position) => {
         setState({
@@ -30,10 +28,8 @@ export function useGeolocation() {
             accuracy: position.coords.accuracy,
           },
         });
-
        
       },
-
       (error) => {
         setState({
           loading: false,
@@ -48,11 +44,9 @@ export function useGeolocation() {
         maximumAge: 0,
       }
     );
-
     return () => {
       navigator.geolocation.clearWatch(watchId);
     };
   }, []);
-
   return state;
 }

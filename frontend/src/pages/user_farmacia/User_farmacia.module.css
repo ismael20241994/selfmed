@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, [col-start] 1fr);
+  gap: 0px;
+}
+
+.container > * {
+  padding: 10px;
+  grid-column: col-start / span 12;
+}
+
+.content{
+  height: auto;
+  background: white;
+  border: none;
+  padding: 4px;
+  top: 10px;
+  overflow-y: none;
+}
+
+.div{
+  display: inline-block;
+}
+
+.divmenu {
+  width: 35px;
+  height: 5px;
+  background-color: black;
+  margin: 6px 0;
+}
+
+.containerDi {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border: none;
+  border-top: solid 1px gainsboro;
+  border-bottom: solid 1px gainsboro;
+}
+
+.divIcon{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border: solid 1px gainsboro;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.icon{
+  flex: 2 0 auto;
+  width: 80px;
+  font-size: 60px;
+  color: skyblue;
+}
+
+.divIcon span {
+  border:  solid 1px gainsboro;
+  border-radius: 6px;
+  font-size: small;
+  text-align: center;
+}
+
+.divIconCarinho{
+  display: inline-block;
+  text-align: center;
+  left: 85%;
+  border-radius: 50%;
+}
+
+.navIconCarinho{
+  color: rgba(0, 0, 0, 0.705);
+  font-size: 30px;
+  border-radius: 3px;
+  width: 70%;
+  height: 50%;
+  color: rgb(233, 169, 51);
+}
+
+.navIconActive {
+  background-color: rgb(118, 176, 196);
+  transform: scale(0.98);
+  border-radius: 50%;
+  width: 70%;
+  height: 50%;
+}
+.navIcon{
+  color: rgba(0, 0, 0, 0.705);
+  /*font-size: 0px;*/
+  border-radius: 3px;
+  width: 90%;
+  height: 90%;
+  margin: auto;
+}
+
+.overlar{
+  width: 0;
+}
+
+.overlayW{
+  width: 70%;
+}
+
+.titlo{
+  display: inline-block;
+  position: absolute;
+  left: 60px;
+  top: 0px;
+  color: blue;
+}
+.avatar{
+  display: inline-block;
+  position: absolute;
+  left: 83%;
+  top:  10px;
+  font-size: 30px;
+}
+.spanUsuario{
+  position: absolute;
+  left: 82%;
+  top:  40px;
+  font-size: 10px;
+}
+
+.horizontal_flax_conteiner{
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+  width: 100%;
+  top: 4px;
+  padding: 3px;
+  align-items: center;
+  border: none;
+  position: relative;
+}
+
+.card {
+  position: relative;
+  box-shadow: 4px  4px 6px gainsboro;
+  transition: 0.3s;
+  border-radius: 6px;
+ border: 1px solid gainsboro;
+  cursor: pointer;
+}
+
+.card h4{
+  text-align: center;
+}
+
+.contentCard {
+  position: relative;
+  background: #E3E7EE; 
+  border-radius: 3px;
+  width: 130px; 
+  border: solid 1px gainsboro;
+}
+
+.vertical_flax_conteiner{
+  position: relative;
+  top: 6px;
+  height: 366px;
+  /*border: solid 2px gainsboro;*/
+  border-radius: 3px;
+}
+
+.conter_searchInput{
+  width: 100%;
+  margin: auto;
+  padding: 4px;
+  border: none
+}
+
+.search_inpt{
+  width: 100%;
+  padding: 12px;
+  border: solid 2px gainsboro;
+  border-radius: 16px;
+}
+
+.search_inpt:focus{
+  outline: solid 1px gainsboro;
+  border: none;
+}
+
+.div_table{
+  position: relative;
+  top: 3px;
+  overflow-y: auto;
+  width: 98%;
+  margin: auto;
+  height: 270px;
+}
+
+.table{
+  border: none;
+  border-collapse: collapse;
+  width: 100%;
+  position:relative;
+  top: 0px;
+  text-align: left;
+}
+
+.th{
+  overflow-y: auto;
+  position: sticky;
+  z-index: 1;
+  top: 0px;
+  padding: 10px;
+  background: #E3E7EE;
+}
+
+.tr_tbl_th{
+  background: none;
+  color: black;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+}
+
+.td{
+ padding: 10px;
+  border: none;
+  border-bottom: 1px solid #ddd; 
+}
+.td span{
+  position: absolute;
+  right: 5px;
+  font-size: medium;
+  color: gainsboro;
+}
+
+
+.fshopintd{
+  position: absolute;
+  color: skyblue;
+  font-size: 26px;
+  right: 14px;
+}
+
+.table_titulo{
+  text-align: start;
+  color: black;
+  font-family: 'Courier New', Courier, monospace;
+}
+.tablecontainer {
+  position: relative;
+  top: 8px;
+  bottom: 10px;
+  height: 180px;
+
+}
+.table_in_modal{
+ border-collapse: collapse;
+  width: 98%;
+  margin: auto;
+  
+}
+.th_modal{
+  background: skyblue;
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid gainsboro;
+  position: sticky;
+  top: 0;
+}
+.td_modal{
+ padding: 8px;
+  border-bottom: 1px solid gainsboro;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.center{
+  text-align: center;
+}
+.div_btn_modal{
+  display: flex;
+  position: relative;
+  gap: 120px;
+  bottom: 0;
+  justify-content: space-between;
+  width: 90%;
+  margin: auto;
+}
+.btn_modal{
+  border: none;
+  border-radius: 8px;
+  background: orange;
+  width: 100px;
+ 
+}
+.td_border_none{
+  border: none;
+  background: none;
+}
+ @media screen and (min-width: 600px) {
+  .container{
+    display: none;
+  }
+ }
